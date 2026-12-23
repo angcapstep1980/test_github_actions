@@ -5,18 +5,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Create a bash script
+        shell: bash
         run: |
-          echo '#!/bin/bash' > script.sh
-          echo 'echo "$@"' >> script.sh
+          printf '#!/bin/bash\n' > script.sh
+          printf 'echo "$@"\n' >> script.sh
+          sed -i 's/\r$//' script.sh
           chmod +x script.sh
-
       - name: Run a bash script using Docker
         # Di default, la cartella di lavoro di tutti i container 
         # --workdir /github/workspace 
         # è montata nello stesso path del runner
         # -v "/home/runner/work/test_github_actions/test_github_actions":"/github/workspace"
         # quindi condivido i file!
-        uses: docker://angelocapone/ubuntu-nano-br-nc-tree:latest
+        uses: docker://ubuntu:24.04
         with:
           entrypoint: ./script.sh
           args: "Some string"
