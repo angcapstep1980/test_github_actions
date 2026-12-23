@@ -15,6 +15,6 @@ jobs:
     steps:
       # usiamo il runner come client (i servizi non sono esposti su internet)
       - name: Post a user
-        run: 'curl -X POST http://localhost:3001/api/users -H ''Content-Type: application/json'' -d ''{"username": "angelo"}'''
+        run: 'curl -X POST http://localhost:3001/api/users -H ''Content-Type: application/json'' -d ''{"username": "angelo", "address": "via roma"}'''
       - name: Get Users
         run: curl http://localhost:3001/api/users
