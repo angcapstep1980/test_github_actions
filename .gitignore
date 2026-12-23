@@ -2,8 +2,8 @@
 printscreen/
 appunti_github_actions.txt
 logs*
+
 checkout.yaml
-pr-comment.yaml
 workflow-run.yaml
 events.yaml
 external-event.yaml
