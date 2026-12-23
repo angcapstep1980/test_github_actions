@@ -1,0 +1,20 @@
+name: Test Api
+on: [push, workflow_dispatch]
+jobs:
+  test-api:
+    runs-on: ubuntu-latest
+    services: # questa sezione assomiglia a docker-compose
+      app:
+        image: alialaa17/simple-node-api # pubblicata come la mia angelocapone/my-app su DockerHub
+        ports:
+          - 3001:3000
+        env:
+          MONGO_HOSTNAME: mongo
+      mongo:
+        image: mongo
+    steps:
+      # usiamo il runner come client (i servizi non sono esposti su internet)
+      - name: Post a user
+        run: 'curl -X POST http://localhost:3001/api/users -H ''Content-Type: application/json'' -d ''{"username": "angelo"}'''
+      - name: Get Users
+        run: curl http://localhost:3001/api/users
